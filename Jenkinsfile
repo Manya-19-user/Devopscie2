@@ -7,10 +7,6 @@ pipeline {
         maven 'Maven-3.10'
     }
 
-    environment {
-        SONAR_PROJECT_KEY = 'Devopscie2'
-    }
-
     stages {
 
         stage('Checkout') {
@@ -20,9 +16,15 @@ pipeline {
             }
         }
 
-        stage('Compile and Test') {
+        stage('Compile') {
             steps {
-                bat 'mvn clean test'
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                bat 'mvn test'
             }
         }
 
@@ -52,7 +54,7 @@ pipeline {
         }
 
         failure {
-            echo 'Devopscie2 Pipeline failed. Check Console Output.'
+            echo 'Devopscie2 Pipeline failed!'
         }
     }
 }
