@@ -1,12 +1,12 @@
 
 pipeline {
     agent any
-
+    
     tools {
-        jdk 'JDK21'
-        maven 'Maven3'
-    }
-
+    jdk 'JDK 25'
+    maven 'Maven-3.10'
+}
+ 
     environment {
         SONAR_PROJECT_KEY = 'Devopscie2'
     }
