@@ -1,12 +1,12 @@
 
 pipeline {
     agent any
-    
+
     tools {
-    jdk 'JDK 25'
-    maven 'Maven-3.10'
-}
- 
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
+    }
+
     environment {
         SONAR_PROJECT_KEY = 'Devopscie2'
     }
@@ -39,12 +39,7 @@ pipeline {
                         credentialsId: 'sonar-token',
                         variable: 'SONAR_TOKEN'
                     )]) {
-                        bat '''
-                            mvn sonar:sonar ^
-                            -Dsonar.projectKey=Devopscie2 ^
-                            -Dsonar.projectName=Devopscie2 ^
-                            -Dsonar.token=%SONAR_TOKEN%
-                        '''
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2 -Dsonar.projectName=Devopscie2 -Dsonar.token=%SONAR_TOKEN%'
                     }
                 }
             }
